@@ -23,6 +23,21 @@ Whether you're selling something unusual, searching for a great deal, or trying 
 
 ---
 
+## 📸 Take a Look Around Elmore!
+
+### 🏠 Active Listings
+![Homepage](screenshots/home_page.png)
+![Homepage](screenshots/home_page2.png)
+
+### 🛍️ Listing Details
+![Listing Details](screenshots/listing_information.png)
+
+### ⭐ Your Watchlist
+![Watchlist](screenshots/watchlist.png)
+
+### 🏆 Won Auctions
+![Won Listings](screenshots/won_listings.png)
+
 ### 🛠️ Built With
 
 - Python
