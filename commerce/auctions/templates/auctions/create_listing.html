@@ -1,0 +1,105 @@
+{% extends "auctions/layout.html" %}
+
+
+{% block head %}
+
+    <style>
+        .flex{
+            display: flex;
+            margin-bottom: 5px;
+        }
+
+        #start_price , #title{
+            width:40%;
+        }
+
+
+
+        .input{
+            border: 1px solid #5f5e5e;
+            border-radius: 5px;
+            padding-left: 10px;
+            width: 100%;
+            margin-left: 5px;
+        }
+        .input:focus{
+            outline: none;
+        }
+
+        label{
+            width:109px;
+        }
+        .div_label{
+                height: 100%;
+                padding: 0;
+                
+   
+            }
+        
+        h2{
+            width: fit-content;
+        }
+        form{
+            width: calc(150px + 30%);
+            min-width: 400px;
+        }
+
+        .submit{
+           
+            width: 150px;
+            margin:20px auto;
+
+        }
+
+        #submit{
+            width:100%;
+            border-radius: 5px;
+            padding: 4px 7px;
+        }
+        
+
+    </style>
+
+{% endblock %}
+
+{% block body %}
+    <h2>craete your Listing</h2>
+    <form action="{% url 'create_listing' %}" method="post">
+        
+        {% csrf_token %}
+        <div class="flex">
+            <div class="div_label"><label for="title">Title:</label></div>
+            <input class="input" id="title" type="text" name="title"  >
+        </div>
+        
+        
+
+        <div class="flex"> 
+            <div class="div_label"><label for="start_price">Starting price:</label></div>
+            <input class="input" id="start_price" type="number"  name="start_price">
+        </div>
+
+        <div class="flex">
+            <div class="div_label"><label for="image_url">Image URL (optional):</label></div>
+            <input class="input" id="image_url" type="url" name="image_url" >
+        </div>
+
+        <div class="flex">
+            <div class="div_label"><label for="description">Description:</label></div>
+            <textarea class="input" id="description" type="text" name="description" row="4"></textarea>
+        </div >
+
+        <div class="flex">
+            <div class="div_label"><label for="category">Category:</label></div>
+            <select class="input" id="category" name="category">
+                {% for category in categories %}
+                    <option value={{category.0}}>{{category.1}}</option>  
+                {% endfor %}                   
+            </select>
+        </div>
+
+        <div class="submit"><input id="submit" type="submit"></div>
+        
+    </form>
+    
+{% endblock %}

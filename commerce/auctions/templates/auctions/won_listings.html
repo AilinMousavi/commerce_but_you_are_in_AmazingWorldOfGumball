@@ -1,0 +1,87 @@
+
+{% extends "auctions/layout.html" %}
+
+{% block head %}
+    <style>
+        .shape {
+            width: 60%;
+            min-width: 550px;
+        }
+
+        .listing {
+            margin: 20px 4px;
+            padding: 5px 10px;
+            background-color: rgb(216, 218, 220);
+            border: none;
+            border-radius: 10px;
+            width: 100%;
+            min-height: max-content;
+        }
+
+        .flex {
+            display: flex;
+            margin-bottom: 10px;
+            margin-top: 10px;
+        }
+
+        .flex_item {
+            margin-top: 10px;
+            font-size: large;
+            margin-left: 2%;
+        }
+
+        .title {
+            border-bottom: #515151;
+            border-width: 3px;
+        }
+
+        img {
+            border-radius: 3px;
+            border: 4px solid white;
+            max-width: 200px;
+        }
+
+        a:hover, a:focus, a:active {
+            color: inherit;
+            text-decoration: none;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <h2>Won Listings</h2>
+
+    {% if won_listings %}
+        {% for listing in won_listings %}
+            <div class="shape">
+                <a href="{% url 'show_listing' listing.id %}">
+                    <div class="listing" style="background-color: {{listing.creator_user.personal_color}};">
+
+                        <div class="flex">
+                            <div class="flex_pic">
+                                {% if listing.image_url %}
+                                    <img src="{{ listing.image_url }}">
+                                {% endif %}
+                            </div>
+
+                            <div class="flex_item">
+                                <div class="title">
+                                    <h4>{{ listing.title }}</h4>
+                                </div>
+
+                                <h6>{{ listing.description }}</h6>
+
+                                <h5>Winning Price: {{ listing.current_price }}$</h5>
+
+                                <h6>Seller: {{ listing.creator_user.username }}</h6>
+                            </div>
+                        </div>
+
+                    </div>
+                </a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>You haven't won any auctions yet.</p>
+    {% endif %}
+{% endblock %}
